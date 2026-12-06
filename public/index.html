@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a111d" />
+    <meta
+      name="description"
+      content="LinkDrop is a local-first interface for saving public video and audio links."
+    />
+    <title>LinkDrop — media, on your terms</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="compact-shell">
+    <div class="app-frame">
+      <aside class="sidebar">
+        <div>
+          <a class="brand" href="/" aria-label="LinkDrop home">
+            <span class="brand-mark" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="brand-name">link<span>drop</span></span>
+          </a>
+
+          <nav class="side-nav" aria-label="Primary">
+            <a class="nav-item is-active" href="#download">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
+              </span>
+              Download
+            </a>
+            <a class="nav-item" href="#recent">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2m6-2a9 9 0 1 1-2.64-6.36M21 4v5h-5" /></svg>
+              </span>
+              Recent
+              <span class="nav-count" id="historyCount">0</span>
+            </a>
+            <a class="nav-item" href="#catalog">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5A2.5 2.5 0 0 0 17.5 16H4z" /><path d="M4 5.5V19a2 2 0 0 0 2 2h11.5A2.5 2.5 0 0 0 20 18.5V3" /></svg>
+              </span>
+              Catalog
+              <span class="nav-count" id="catalogCount">0</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="side-note">
+          <div class="side-note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.4c0 4.62 3.2 8.85 7.5 9.6 4.3-.75 7.5-4.98 7.5-9.6V6L12 3Z" /><path d="m9 12 2 2 4-4" /></svg>
+          </div>
+          <p class="side-note-title">Local-first by design</p>
+          <p class="side-note-copy">Your links and files stay on this device while you work.</p>
+        </div>
+      </aside>
+
+      <main class="main-content" id="download">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span class="breadcrumb-dot"></span>
+            Local / LinkDrop
+          </div>
+          <div class="topbar-actions">
+            <span class="engine-status" id="engineStatus">
+              <span class="status-dot"></span>
+              Checking engine
+            </span>
+            <button class="ghost-button icon-button" id="helpButton" type="button" aria-label="Usage note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.8 9a2.3 2.3 0 1 1 3.83 1.7c-.9.77-1.63 1.18-1.63 2.3M12 16.5h.01" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero" aria-labelledby="pageTitle">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> Local media tool</p>
+            <h1 id="pageTitle">LinkDrop <em>media downloader</em></h1>
+            <p class="hero-lede">
+              Inspect a public link, pick a format, and save it locally.
+            </p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit-ring orbit-ring-back"></div>
+            <div class="orbit-ring orbit-ring-front"></div>
+            <div class="orbit-core">
+              <svg viewBox="0 0 24 24"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
+            </div>
+            <span class="orbit-pill orbit-pill-a">MP4</span>
+            <span class="orbit-pill orbit-pill-b">MP3</span>
+            <span class="orbit-pill orbit-pill-c">4K</span>
+          </div>
+        </section>
+
+        <section class="link-panel" aria-labelledby="linkLabel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Input</p>
+              <h2 id="linkLabel">Source link</h2>
+            </div>
+            <span class="local-chip"><span></span> Runs locally</span>
+          </div>
+          <form class="link-form" id="linkForm">
+            <div class="input-shell">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.66.04l2-2a4 4 0 0 0-5.66-5.66l-1.15 1.15M14 10.5a4 4 0 0 0-5.66-.04l-2 2A4 4 0 0 0 8 18.12l1.15-1.15" /></svg>
+              </span>
+              <input
+                id="urlInput"
+                type="url"
+                autocomplete="url"
+                placeholder="https://youtube.com/watch?v=... or any supported link"
+                aria-label="Media link"
+                required
+              />
+              <button class="paste-button" id="pasteButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="10" height="13" rx="2" /><path d="M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1M9 3h5" /></svg>
+                Paste
+              </button>
+            </div>
+            <button class="primary-button analyze-button" id="analyzeButton" type="submit">
+              <span class="button-label">Analyze link</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>
+            </button>
+          </form>
+          <div class="support-row">
+            <span class="support-label">Works with</span>
+            <span class="support-source"><span class="source-mark source-youtube">▶</span>YouTube</span>
+            <span class="support-source"><span class="source-mark source-tiktok">♪</span>TikTok</span>
+            <span class="support-source"><span class="source-mark source-x">𝕏</span>X</span>
+            <span class="support-source"><span class="source-mark source-meta">◎</span>Meta</span>
+            <span class="support-source"><span class="source-mark source-more">+</span>and more</span>
+          </div>
+        </section>
+
+        <div class="notice-banner hidden" id="noticeBanner" role="status" aria-live="polite">
+          <span class="notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M10.3 4.6 3.7 17a2 2 0 0 0 1.76 3h13.08a2 2 0 0 0 1.76-3L13.7 4.6a1.93 1.93 0 0 0-3.4 0Z" /></svg>
+          </span>
+          <div>
+            <strong id="noticeTitle">Media engine setup needed</strong>
+            <p id="noticeMessage"></p>
+          </div>
+          <button class="notice-close" id="noticeClose" type="button" aria-label="Dismiss notice">×</button>
+        </div>
+
+        <div class="content-grid">
+          <section class="result-column" aria-live="polite">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-kicker">Your workspace</p>
+              <h2>Ready when you are</h2>
+              </div>
+              <span class="format-hint">Public links only</span>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+              <div class="empty-illustration">
+                <div class="empty-line empty-line-one"></div>
+                <div class="empty-line empty-line-two"></div>
+                <div class="empty-play"><span></span></div>
+                <div class="empty-line empty-line-three"></div>
+                <div class="empty-line empty-line-four"></div>
+              </div>
+              <h3>Your next download starts here</h3>
+              <p>Drop in a link above to inspect the media, choose a format, and save it to your device.</p>
+              <div class="empty-features">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" /></svg> Fast format picks</span>
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" /></svg> Direct file fallback</span>
+              </div>
+            </div>
+
+            <article class="media-result hidden" id="mediaResult">
+              <div class="media-preview" id="mediaPreview">
+                <div class="preview-sheen"></div>
+                <button class="preview-play-button" id="previewPlayButton" type="button" aria-label="Play media preview">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg>
+                </button>
+                <video id="previewVideo" controls playsinline preload="metadata" hidden></video>
+                <audio id="previewAudio" controls preload="metadata" hidden></audio>
+                <img id="previewImage" alt="" />
+                <span class="preview-platform" id="previewPlatform">YouTube</span>
+                <span class="preview-duration" id="previewDuration">—</span>
+              </div>
+              <div class="media-info">
+                <div class="media-heading">
+                  <div>
+                    <p class="section-kicker">Media found</p>
+                    <h3 id="mediaTitle">Untitled media</h3>
+                  </div>
+                  <button class="icon-action" id="copyLinkButton" type="button" aria-label="Copy source link" title="Copy source link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                  </button>
+                </div>
+                <div class="media-meta">
+                  <span id="mediaUploader">Creator</span>
+                  <span class="meta-separator">•</span>
+                  <span id="mediaQuality">Ready to save</span>
+                </div>
+                <div class="option-list" id="optionList"></div>
+                <p class="result-footnote">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.62 3.2 8.85 7.5 9.6 4.3-.75 7.5-4.98 7.5-9.6V6L12 3Z" /><path d="m9 12 2 2 4-4" /></svg>
+                  Download only media you own or are allowed to save. LinkDrop does not bypass DRM, paywalls, or private accounts.
+                </p>
+              </div>
+            </article>
+          </section>
+
+          <aside class="recent-panel" id="recent">
+            <div class="section-heading-row recent-heading">
+              <div>
+                <p class="section-kicker">Your activity</p>
+                <h2>Recent links</h2>
+              </div>
+              <button class="text-button hidden" id="clearHistoryButton" type="button">Clear</button>
+            </div>
+            <div class="history-list" id="historyList">
+              <div class="history-empty" id="historyEmpty">
+                <span class="history-empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2m6-2a9 9 0 1 1-2.64-6.36M21 4v5h-5" /></svg>
+                </span>
+                <p>No links yet</p>
+                <span>Your analyzed links will appear here.</span>
+              </div>
+            </div>
+            <div class="storage-note">
+              <span class="storage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 6h14v13H5zM8 6V4h8v2M9 10v5m3-5v5m3-5v5" /></svg>
+              </span>
+              <span><strong>Nothing is uploaded</strong><br />History stays in this browser.</span>
+            </div>
+          </aside>
+        </div>
+
+        <section class="catalog-panel" id="catalog" aria-labelledby="catalogTitle">
+          <div class="section-heading-row catalog-heading">
+            <div>
+              <p class="section-kicker">Your library</p>
+              <h2 id="catalogTitle">Download catalog</h2>
+            </div>
+            <button class="text-button hidden" id="clearCatalogButton" type="button">Clear</button>
+          </div>
+          <div class="catalog-list" id="catalogList">
+            <div class="catalog-empty" id="catalogEmpty">
+              <span class="catalog-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 4v16M8 8h8M8 12h8M8 16h5" /></svg>
+              </span>
+              <p>No downloads yet</p>
+              <span>Choose a format above and it will appear here.</span>
+            </div>
+          </div>
+          <p class="catalog-note">This catalog is kept locally in this browser. The actual files go to your normal Downloads folder.</p>
+        </section>
+
+        <footer class="app-footer">
+          <span>LinkDrop <span class="footer-muted">/</span> personal media workspace</span>
+          <span>Made for public, permissioned media</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="helpModal" role="presentation">
+      <section class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close usage note">×</button>
+        <span class="modal-eyebrow">A small note</span>
+        <h2 id="helpTitle">Keep it yours to use.</h2>
+        <p>
+          LinkDrop is designed for public media you own or have permission to save. It does not attempt to bypass account
+          walls, DRM, paywalls, or platform restrictions.
+        </p>
+        <p class="modal-subtle">Your analysis history and download catalog are kept in this browser. Media is staged locally while preparing, then your browser saves the finished file using its normal download settings.</p>
+        <button class="primary-button modal-done" id="modalDone" type="button">Got it</button>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

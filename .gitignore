@@ -1,0 +1,13 @@
+downloads/
+ffmpeg/
+node_modules/
+dist/
+dist-native*/
+LinkDropApp/
+native/.packages/
+runtime/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
